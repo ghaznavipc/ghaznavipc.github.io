@@ -170,6 +170,30 @@
     </ul>
   </div>
 
+<!-- ═══ TURNTABLE ═══ -->
+<div class="case-block reveal">
+  <h2 class="case-block-title">چرخش دوربین</h2>
+  <p class="case-text" style="margin-bottom:1.5rem">
+    دوربین از زاویه‌ی بالا شروع می‌کند، با سرعت ثابت از نمای روبه‌رو عبور می‌کند و تا زاویه‌ی پایین به بالا
+    ادامه می‌دهد — کمانی حدوداً ۱۶۰ درجه‌ای در صفحه‌ی عمودی، حول محور صورت. رندر خام خاکستری (Clay)
+    بدون متریال و بافت، تا فرم و حجم‌ها بدون پوشش دیده شوند.
+  </p>
+
+  <figure class="case-video">
+    <video id="turntableVideo"
+           width="1080" height="1080"
+           muted loop playsinline controls
+           preload="metadata"
+           poster="files/1400%20human%20male%20sculpting/1.webp"
+           aria-label="چرخش عمودی اسکالپت سر و بالاتنه‌ی مرد از زاویه‌ی بالا تا پایین">
+      <source src="files/1400%20human%20male%20sculpting/sculpt.webm" type="video/webm" />
+      <source src="files/1400%20human%20male%20sculpting/sculpt.mp4" type="video/mp4" />
+      مرورگر شما از پخش ویدیو پشتیبانی نمی‌کند.
+    </video>
+    <figcaption>چرخش عمودی حدوداً ۱۶۰ درجه‌ای حول محور صورت — رندر خاکستری (Clay)</figcaption>
+  </figure>
+</div>
+
   <div class="case-block reveal">
     <h2 class="case-block-title">نمونه‌ها از زوایای مختلف</h2>
     <p class="case-text" style="margin-bottom:1.5rem">
@@ -269,6 +293,24 @@ document.addEventListener('DOMContentLoaded', () => {
       scrollTrigger: { trigger: el, start: 'top 88%' }
     });
   });
+
+    /* Turntable: فقط وقتی در دید است و کاربر reduced-motion نخواسته پخش شود */
+    const turntable = document.getElementById('turntableVideo');
+    if (turntable) {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (!reduceMotion.matches) {
+        const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+            turntable.play().catch(() => {});
+            } else {
+            turntable.pause();
+            }
+        });
+        }, { threshold: 0.35 });
+        io.observe(turntable);
+    }
+    }
 
   window.addEventListener('load', () => ScrollTrigger.refresh());
 });
